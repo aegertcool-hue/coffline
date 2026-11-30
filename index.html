@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Coffline ☕</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Шапка: максимально чистая -->
+    <header class="topbar">
+      <div class="brand">
+        <span id="statusDot" class="dot offline"></span>
+        <span>☕ Coffline</span>
+      </div>
+      <div class="top-actions">
+        <span id="statusText" class="status-pill">Подключение...</span>
+        <button id="openSettingsBtn" class="icon-btn" title="Настройки">⚙️</button>
+      </div>
+    </header>
+
+    <!-- ЭКРАН ПРИВЕТСТВИЯ (для новичка — 1 шаг!) -->
+    <section id="welcomeScreen" class="welcome">
+      <div class="welcome-card">
+        <div class="logo-big">☕🔒</div>
+        <h2 id="welcomeTitle">Приватный чат за 2 секунды</h2>
+        <p id="welcomeDesc" class="muted">
+          Без регистрации, номеров телефона и лишних глаз.
+        </p>
+
+        <label class="field-label">Как тебя называть в чате?</label>
+        <input id="welcomeNameInput" type="text" placeholder="Например: Вася" maxlength="20" />
+
+        <button id="welcomeActionBtn" class="big-btn">☕ Создать новый чат</button>
+
+        <div id="manualJoinWrap" class="manual-join">
+          <button id="showPasteBtn" class="text-btn">У меня уже есть ссылка-приглашение</button>
+          <div id="pasteBox" class="paste-box hidden">
+            <input id="pasteLinkInput" type="text" placeholder="Вставь ссылку от друга сюда..." />
+            <button id="pasteJoinBtn" class="big-btn secondary">Войти по ссылке</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ (открывается после входа) -->
+    <div id="mainApp" class="main-wrap hidden">
+      <!-- ВКЛАДКА 1: Чат -->
+      <main id="tab-chat" class="tab-panel active">
+        <!-- Понятная плашка приглашения прямо в чате -->
+        <div class="invite-banner">
+          <span>🔒 Чат защищён</span>
+          <div class="invite-btns">
+            <button id="shareInviteBtn" class="small-btn">📤 Позвать друга</button>
+            <button id="leaveRoomBtn" class="small-btn ghost" title="Выйти из чата">✕</button>
+          </div>
+        </div>
+
+        <div id="messages" class="messages"></div>
+
+        <form id="chatForm" class="chat-input-bar">
+          <input id="msgInput" type="text" placeholder="Написать сообщение..." autocomplete="off" />
+          <button type="submit">➤</button>
+        </form>
+      </main>
+
+      <!-- ВКЛАДКА 2: Безопасные ссылки -->
+      <main id="tab-browser" class="tab-panel">
+        <div class="card">
+          <h3>🕶️ Открыть без слежки</h3>
+          <p class="muted">
+            Если тебе скинули ссылку из TikTok, YouTube или Instagram, вставь её сюда — мы удалим из неё метки, по которым соцсети отслеживают, кто кому её переслал.
+          </p>
+          <div class="row">
+            <input id="urlInput" type="url" placeholder="Вставь ссылку сюда..." />
+            <button id="cleanOpenBtn">Очистить</button>
+          </div>
+          <div id="cleanResult" class="clean-result hidden">
+            <div class="muted">Готово, ссылка чистая — жми:</div>
+            <a id="cleanLinkAnchor" href="#" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <div class="quick-links">
+            <button class="qbtn" data-url="https://duckduckgo.com/">🦆 Приватный поиск</button>
+            <button class="qbtn" data-url="https://www.google.com/">🔍 Google</button>
+            <button class="qbtn" data-url="https://www.tiktok.com/">🎵 TikTok</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- ВКЛАДКА 3: Игры -->
+      <main id="tab-apps" class="tab-panel">
+        <div id="tttPanel" class="ttt-panel">
+          <h3>❌⭕ Крестики-нолики с другом</h3>
+          <div id="tttStatus" class="muted">Нажми на любую клетку, чтобы сделать ход!</div>
+          <div id="tttBoard" class="ttt-board"></div>
+          <button id="tttResetBtn" class="big-btn" style="max-width: 240px;">🔄 Сыграть ещё раз</button>
+          <button id="openDevAppsBtn" class="text-btn">🛠️ Для создателей: запустить свою HTML-игру</button>
+        </div>
+
+        <div id="customPanel" class="custom-panel hidden">
+          <div class="row" style="padding: 10px 12px;">
+            <button id="backToTttBtn" class="small-btn ghost">← Назад</button>
+            <button id="loadDemoBtn" class="small-btn">🎮 Демо</button>
+            <button id="toggleCodeBtn" class="small-btn">📝 Код</button>
+          </div>
+          <div id="editorBox" class="editor-box hidden">
+            <textarea id="htmlCodeInput" rows="6" placeholder="Вставь свой HTML + JS..."></textarea>
+            <button id="runCustomBtn">▶ Запустить</button>
+          </div>
+          <iframe id="appSandbox" sandbox="allow-scripts" title="Своя игра"></iframe>
+        </div>
+      </main>
+
+      <!-- Нижнее меню -->
+      <nav class="bottom-nav">
+        <button class="nav-btn active" data-tab="chat">💬 Чат</button>
+        <button class="nav-btn" data-tab="browser">🕶️ Без слежки</button>
+        <button class="nav-btn" data-tab="apps">🎮 Игры</button>
+      </nav>
+    </div>
+
+    <!-- Модалка настроек (только для технарей и автора!) -->
+    <div id="settingsModal" class="modal hidden">
+      <div class="modal-card">
+        <h3>⚙️ Расширенные настройки</h3>
+        <label class="field-label">Твоё имя:</label>
+        <input id="settingsNickInput" type="text" maxlength="20" />
+
+        <label class="field-label" style="margin-top:10px;">Режим «Глаза сервера» (для проверки защиты):</label>
+        <button id="toggleSpyBtn" class="small-btn" style="width:100%;">👁️ Показать зашифрованные пакеты: ВЫКЛ</button>
+
+        <label class="field-label" style="margin-top:10px;">Адрес сервера (Render):</label>
+        <input id="serverUrlInput" type="url" />
+
+        <div class="row" style="margin-top:14px;">
+          <button id="saveSettingsBtn" style="flex:1;">Сохранить</button>
+          <button id="closeSettingsBtn" class="ghost" style="flex:1;">Закрыть</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Всплывающее уведомление -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
