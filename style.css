@@ -1,0 +1,214 @@
+:root {
+  --bg: #110d0b;
+  --surface: #1b1512;
+  --surface2: #261e1a;
+  --border: #3a2d26;
+  --text: #f5ebe0;
+  --muted: #a69588;
+  --mint: #2ceaa3;
+  --coffee: #d4a373;
+  --danger: #ff6b6b;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.app {
+  display: flex; flex-direction: column;
+  height: 100dvh; max-width: 600px; margin: 0 auto;
+  position: relative;
+}
+
+.hidden { display: none !important; }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 800; font-size: 1.1rem; color: var(--coffee);
+}
+
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot.offline { background: var(--danger); }
+.dot.waking { background: #ffd166; box-shadow: 0 0 8px #ffd166; }
+.dot.online { background: var(--mint); box-shadow: 0 0 8px var(--mint); }
+
+.top-actions { display: flex; align-items: center; gap: 8px; }
+
+.status-pill {
+  font-size: 0.75rem; padding: 4px 9px; border-radius: 999px;
+  background: var(--surface2); color: var(--muted);
+}
+
+.icon-btn {
+  background: transparent; color: var(--muted); border: none;
+  font-size: 1.15rem; padding: 4px 6px; cursor: pointer;
+}
+
+/* Экран приветствия */
+.welcome {
+  flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+
+.welcome-card {
+  width: 100%; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 20px; padding: 24px 20px; text-align: center;
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+.logo-big { font-size: 2.6rem; }
+.welcome-card h2 { margin: 0; font-size: 1.3rem; }
+
+.field-label {
+  display: block; text-align: left; font-size: 0.8rem;
+  color: var(--muted); margin-bottom: 2px;
+}
+
+input, textarea {
+  width: 100%; background: var(--bg); border: 1px solid var(--border);
+  color: var(--text); padding: 11px 12px; border-radius: 10px; font-size: 0.95rem;
+}
+
+button {
+  cursor: pointer; border: none; border-radius: 10px;
+  background: var(--mint); color: #0b1410;
+  padding: 10px 14px; font-weight: 700; font-size: 0.9rem;
+}
+
+.big-btn {
+  width: 100%; padding: 13px; font-size: 1rem;
+  background: var(--coffee); color: #1b120c; border-radius: 12px;
+}
+.big-btn.secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+
+.text-btn {
+  background: transparent; color: var(--muted);
+  font-size: 0.82rem; font-weight: 500; text-decoration: underline; padding: 6px;
+}
+
+.paste-box { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+
+/* Основное приложение */
+.main-wrap { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.tab-panel { display: none; flex: 1; flex-direction: column; overflow: hidden; }
+.tab-panel.active { display: flex; }
+
+.invite-banner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 12px; background: #16110e; border-bottom: 1px solid var(--border);
+  font-size: 0.82rem; color: var(--mint);
+}
+.invite-btns { display: flex; gap: 6px; }
+
+.small-btn {
+  padding: 6px 10px; font-size: 0.8rem; border-radius: 8px;
+  background: var(--coffee); color: #1b120c;
+}
+.small-btn.ghost, button.ghost {
+  background: var(--surface2); color: var(--muted); border: 1px solid var(--border);
+}
+
+.messages {
+  flex: 1; overflow-y: auto; padding: 14px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+
+.sys-card {
+  align-self: center; width: 100%; text-align: center;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px; line-height: 1.45; font-size: 0.88rem;
+}
+
+.sys-msg {
+  align-self: center; font-size: 0.78rem; color: var(--muted);
+  background: var(--surface); padding: 6px 12px; border-radius: 999px;
+}
+
+.msg {
+  max-width: 82%; padding: 10px 13px; border-radius: 16px;
+  word-break: break-word; font-size: 0.95rem;
+}
+.msg.me {
+  align-self: flex-end; background: #2f231c;
+  border: 1px solid #4d392d; border-bottom-right-radius: 4px;
+}
+.msg.peer {
+  align-self: flex-start; background: var(--surface2);
+  border: 1px solid var(--border); border-bottom-left-radius: 4px;
+}
+.msg.spy {
+  align-self: center; width: 100%; max-width: 100%;
+  background: #0d1411; border: 1px solid #1e4d38;
+  font-family: monospace; font-size: 0.75rem; color: var(--mint);
+}
+.msg-sender { font-size: 0.74rem; font-weight: 700; color: var(--coffee); margin-bottom: 3px; }
+.msg-meta { font-size: 0.66rem; color: var(--muted); margin-top: 4px; text-align: right; }
+.msg a { color: var(--mint); }
+
+.chat-input-bar {
+  display: flex; gap: 8px; padding: 10px 12px;
+  background: var(--surface); border-top: 1px solid var(--border);
+}
+.chat-input-bar input { flex: 1; }
+.chat-input-bar button { padding: 0 18px; font-size: 1.15rem; }
+
+.card {
+  margin: 14px; padding: 16px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 16px;
+}
+.row { display: flex; gap: 8px; }
+.muted { color: var(--muted); font-size: 0.86rem; line-height: 1.45; margin: 4px 0; }
+.clean-result { margin-top: 12px; padding: 10px; background: var(--bg); border-radius: 10px; word-break: break-all; }
+.clean-result a { color: var(--mint); }
+.quick-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.qbtn { background: var(--surface2); color: var(--text); border: 1px solid var(--border); font-size: 0.82rem; }
+
+/* Игры */
+.ttt-panel {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 12px; padding: 16px; text-align: center;
+}
+.ttt-panel h3 { margin: 0; }
+.ttt-board { display: grid; grid-template-columns: repeat(3, 84px); gap: 8px; }
+.ttt-cell {
+  width: 84px; height: 84px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 14px;
+  font-size: 2.1rem; color: var(--text);
+}
+
+.custom-panel { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.editor-box { padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; background: var(--surface2); }
+#appSandbox { flex: 1; margin: 0 12px 12px; border: 1px solid var(--border); border-radius: 12px; background: #0d0a08; }
+
+.bottom-nav { display: flex; background: var(--surface); border-top: 1px solid var(--border); }
+.nav-btn {
+  flex: 1; background: transparent; color: var(--muted);
+  padding: 12px 6px; border-radius: 0; font-size: 0.88rem;
+}
+.nav-btn.active { color: var(--coffee); border-top: 2px solid var(--coffee); }
+
+/* Модалка и уведомления */
+.modal {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+  display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+}
+.modal-card {
+  width: 100%; max-width: 400px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+}
+.modal-card h3 { margin: 0 0 12px; }
+
+.toast {
+  position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
+  background: var(--mint); color: #0b1410; font-weight: 700;
+  padding: 9px 16px; border-radius: 999px; font-size: 0.85rem; z-index: 60;
+}
